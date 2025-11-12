@@ -1,0 +1,38 @@
+# mini-chat/docker-compose.yml
+networks:
+  chatnet:
+
+services:
+  c1:
+    image: mini-chat:latest
+    build: .
+    container_name: c1
+    hostname: c1
+    environment:
+      - PORT=9000
+    networks:
+      - chatnet
+    ports:
+      - "9001:9000"   # opcional: expõe c1 no host (localhost:9001)
+
+  c2:
+    image: mini-chat:latest
+    container_name: c2
+    hostname: c2
+    environment:
+      - PORT=9000
+    networks:
+      - chatnet
+    ports:
+      - "9002:9000"   # opcional: expõe c2 no host (localhost:9002)
+
+  c3:
+    image: mini-chat:latest
+    container_name: c3
+    hostname: c3
+    environment:
+      - PORT=9000
+    networks:
+      - chatnet
+    ports:
+      - "9003:9000"   # opcional: expõe c3 no host (localhost:9003)
